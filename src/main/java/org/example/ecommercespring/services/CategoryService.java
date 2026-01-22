@@ -1,9 +1,15 @@
 package org.example.ecommercespring.services;
-import org.example.ecommercespring.dto.*;
-import org.example.ecommercespring.mappers.*;
 
-import org.example.ecommercespring.entity.*;
+import org.example.ecommercespring.dto.request.CreateCategoryRequestDTO;
+import org.example.ecommercespring.dto.response.AllProductsOfCategoryResponseDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
+import org.example.ecommercespring.dto.response.ProductResponseDTO;
+import org.example.ecommercespring.entity.Category;
+import org.example.ecommercespring.entity.Product;
+import org.example.ecommercespring.mappers.CategoryMapper;
+import org.example.ecommercespring.mappers.ProductMapper;
 import org.example.ecommercespring.repository.CategoryRepository;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -11,6 +17,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Primary
 public class CategoryService implements ICategoryService {
 
     private final CategoryRepository repo;
@@ -20,43 +27,43 @@ public class CategoryService implements ICategoryService {
     }
 
     @Override
-    public List<CategoryDTO> getAllCategories() {
-        List<CategoryDTO> dtos = new ArrayList<>();
+    public List<CategoryResponseDTO> getAllCategories() {
+        List<CategoryResponseDTO> responseDTOs = new ArrayList<>();
         for (Category category : repo.findAll()) {
-            dtos.add(CategoryMapper.toDto(category));
+            responseDTOs.add(CategoryMapper.toResponseDto(category));
         }
-        return dtos;
+        return responseDTOs;
     }
 
     @Override
-    public CategoryDTO createCategory(CategoryDTO categoryDTO) {
-        Category category = CategoryMapper.toEntity(categoryDTO);
+    public CategoryResponseDTO createCategory(CreateCategoryRequestDTO requestDTO) {
+        Category category = CategoryMapper.toEntity(requestDTO);
         Category saved = repo.save(category);
-        return CategoryMapper.toDto(saved);
+        return CategoryMapper.toResponseDto(saved);
     }
 
     @Override
-    public CategoryDTO getByName(String name) throws Exception {
+    public CategoryResponseDTO getByName(String name) throws Exception {
         Category category = repo.findByName(name)
                 .orElseThrow(() -> new Exception("Category not found with name: " + name));
 
-        return CategoryMapper.toDto(category);
+        return CategoryMapper.toResponseDto(category);
 
     }
 
-    public AllProductsOfCategoryDTO getAllProductsOfCategory(Long categoryId) throws Exception {
+    public AllProductsOfCategoryResponseDTO getAllProductsOfCategory(Long categoryId) throws Exception {
         Category category = repo.findById(categoryId)
                 .orElseThrow(() -> new Exception("Category not found with id: " + categoryId));
 
-        List<ProductDTO> productDTOs = category.getProducts()
+        List<ProductResponseDTO> productResponseDTOs = category.getProducts()
                 .stream()
-                .map(product -> ProductMapper.toDto(product))
+                .map(product -> ProductMapper.toResponseDto(product))
                 .collect(Collectors.toList());
 
-        return AllProductsOfCategoryDTO.builder()
+        return AllProductsOfCategoryResponseDTO.builder()
                 .categoryId(category.getId())
-                .name(category.getName())
-                .products(productDTOs)
+                .categoryName(category.getName())
+                .products(productResponseDTOs)
                 .build();
     }
 }

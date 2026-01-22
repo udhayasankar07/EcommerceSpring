@@ -1,8 +1,8 @@
 package org.example.ecommercespring.gateway;
 
-import org.example.ecommercespring.dto.ProductDTO;
+import org.example.ecommercespring.dto.response.ProductResponseDTO;
 
 public interface IProductGateway {
 
-    ProductDTO getProductById(Long id);
+    ProductResponseDTO getProductById(Long id);
 }

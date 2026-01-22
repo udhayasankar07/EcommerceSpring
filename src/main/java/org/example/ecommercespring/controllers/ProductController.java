@@ -1,8 +1,9 @@
 package org.example.ecommercespring.controllers;
 
 
-import org.example.ecommercespring.dto.ProductDTO;
-import org.example.ecommercespring.dto.ProductWithCategoryDTO;
+import org.example.ecommercespring.dto.request.CreateProductRequestDTO;
+import org.example.ecommercespring.dto.response.ProductResponseDTO;
+import org.example.ecommercespring.dto.response.ProductWithCategoryResponseDTO;
 import org.example.ecommercespring.services.IProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,28 +21,28 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDTO> getProductById(@PathVariable Long id){
-        ProductDTO result = this.productService.getProductById(id);
+    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable (value = "id") Long id){
+        ProductResponseDTO result = this.productService.getProductById(id);
 
         return ResponseEntity.ok(result);
 
     }
 
     @PostMapping
-    public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO dto) throws Exception{
-        return ResponseEntity.ok(productService.createProduct(dto));
+    public ResponseEntity<ProductResponseDTO> createProduct(@RequestBody CreateProductRequestDTO requestDTO) throws Exception{
+        return ResponseEntity.ok(productService.createProduct(requestDTO));
     }
 
     @GetMapping("/{id}/details")
-    public ResponseEntity<ProductWithCategoryDTO> getProductWithCategory(@PathVariable long id) throws Exception {
+    public ResponseEntity<ProductWithCategoryResponseDTO> getProductWithCategory(@PathVariable long id) throws Exception {
 
-        ProductWithCategoryDTO dto =  productService.getProductWithCategory(id);
-        return ResponseEntity.ok(dto);
+        ProductWithCategoryResponseDTO responseDTO = productService.getProductWithCategory(id);
+        return ResponseEntity.ok(responseDTO);
     }
 
     @PostMapping("/batch")
-    public ResponseEntity<List<ProductDTO>> getProductsByIds(@RequestBody List<Long> ids) {
-        List<ProductDTO> products = productService.getProductsByIds(ids);
+    public ResponseEntity<List<ProductResponseDTO>> getProductsByIds(@RequestBody List<Long> ids) {
+        List<ProductResponseDTO> products = productService.getProductsByIds(ids);
         return ResponseEntity.ok(products);
     }
 

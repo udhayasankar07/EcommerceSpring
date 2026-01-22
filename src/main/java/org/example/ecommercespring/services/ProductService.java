@@ -1,18 +1,21 @@
 package org.example.ecommercespring.services;
 
-import org.example.ecommercespring.dto.ProductDTO;
-import org.example.ecommercespring.dto.ProductWithCategoryDTO;
+import org.example.ecommercespring.dto.request.CreateProductRequestDTO;
+import org.example.ecommercespring.dto.response.ProductResponseDTO;
+import org.example.ecommercespring.dto.response.ProductWithCategoryResponseDTO;
 import org.example.ecommercespring.entity.Category;
+import org.example.ecommercespring.entity.Product;
 import org.example.ecommercespring.exception.ProductNotFoundException;
 import org.example.ecommercespring.mappers.ProductMapper;
-import org.example.ecommercespring.entity.Product;
 import org.example.ecommercespring.repository.CategoryRepository;
 import org.example.ecommercespring.repository.ProductRepository;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+//@Primary
 public class ProductService implements IProductService {
 
     private final ProductRepository repo;
@@ -23,36 +26,36 @@ public class ProductService implements IProductService {
         this.categoryRepository = categoryRepository;
     }
 
-    public ProductDTO getProductById(Long id) {
+    public ProductResponseDTO getProductById(Long id) {
     //        return repo.findById(id)
-    //                .map(ProductMapper::toDto)
+    //                .map(ProductMapper::toResponseDto)
     //                .orElseThrow(() -> new Exception("Product not found"));`
 
         Product product = repo.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException("Product with ID " + id + " not found"));
 
-        return ProductMapper.toDto(product);
+        return ProductMapper.toResponseDto(product);
     }
 
     @Override
-    public ProductDTO createProduct(ProductDTO dto) throws Exception {
-        Category category = categoryRepository.findById(dto.getCategoryId())
+    public ProductResponseDTO createProduct(CreateProductRequestDTO requestDTO) throws Exception {
+        Category category = categoryRepository.findById(requestDTO.getCategoryId())
                 .orElseThrow(() -> new Exception("Category not found"));
 
-        Product saved = repo.save(ProductMapper.toEntity(dto, category));
-        return ProductMapper.toDto(saved);
+        Product saved = repo.save(ProductMapper.toEntity(requestDTO, category));
+        return ProductMapper.toResponseDto(saved);
     }
 
     @Override
-    public ProductWithCategoryDTO getProductWithCategory(Long id) throws Exception {
+    public ProductWithCategoryResponseDTO getProductWithCategory(Long id) throws Exception {
 
         Product product = repo.findById(id)
                 .orElseThrow(() -> new Exception("Product not found"));
-        return ProductMapper.toProductWithCategoryDTO(product);
+        return ProductMapper.toProductWithCategoryResponseDto(product);
     }
 
-    public List<ProductDTO> getProductsByIds(List<Long> ids) {
+    public List<ProductResponseDTO> getProductsByIds(List<Long> ids) {
         List<Product> products = repo.findAllById(ids);
-        return ProductMapper.toDtoList(products);
+        return ProductMapper.toResponseDtoList(products);
     }
 }

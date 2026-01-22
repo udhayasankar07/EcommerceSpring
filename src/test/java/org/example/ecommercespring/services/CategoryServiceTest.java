@@ -10,7 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.example.ecommercespring.dto.CategoryDTO;
+import org.example.ecommercespring.dto.request.CreateCategoryRequestDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
 import org.example.ecommercespring.entity.Category;
 import org.example.ecommercespring.repository.CategoryRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,14 +33,14 @@ public class CategoryServiceTest {
 
 
 
-    private CategoryDTO categoryDTO;
+    private CreateCategoryRequestDTO requestDTO;
     private Category category1;
     private Category category2;
     private Category category3;
 
     @BeforeEach
     void setUp() {
-        categoryDTO = CategoryDTO.builder().name("Electronics").build();
+        requestDTO = CreateCategoryRequestDTO.builder().name("Electronics").build();
         category1 = Category.builder().name("Electronics").build();
         category1.setId(1L);
         category2 = Category.builder().name("Books").build();
@@ -54,20 +55,20 @@ public class CategoryServiceTest {
     void getAllCategories_shouldReturnAllCategories() {
         // Arrange
         List<Category> categories = new ArrayList<>();
-        
+
         categories.add(category1);
         categories.add(category2);
         categories.add(category3);
-        
+
         when(categoryRepository.findAll()).thenReturn(categories); // mocked the repository to return the categories
 
         // Act
-        List<CategoryDTO> result = categoryService.getAllCategories(); // service is actually really called
+        List<CategoryResponseDTO> result = categoryService.getAllCategories(); // service is actually really called
 
         // Assert
         assertEquals(result.size(), 3);
         verify(categoryRepository, times(1)).findAll();
-        
+
     }
 
     @Test
@@ -77,7 +78,7 @@ public class CategoryServiceTest {
         when(categoryRepository.findAll()).thenReturn(new ArrayList<>());
 
         // Act
-        List<CategoryDTO> result = categoryService.getAllCategories();
+        List<CategoryResponseDTO> result = categoryService.getAllCategories();
 
         // Assert
         assertEquals(result.size(), 0);
@@ -91,7 +92,7 @@ public class CategoryServiceTest {
         when(categoryRepository.save(any(Category.class))).thenReturn(category1);
 
         // Act
-        CategoryDTO result = categoryService.createCategory(categoryDTO);
+        CategoryResponseDTO result = categoryService.createCategory(requestDTO);
 
         // Assert
         assertEquals(result.getName(), "Electronics");
@@ -107,12 +108,12 @@ public class CategoryServiceTest {
         when(categoryRepository.findByName("Electronics")).thenReturn(Optional.of(category1));
 
         // Act
-        CategoryDTO result = categoryService.getByName("Electronics");
+        CategoryResponseDTO result = categoryService.getByName("Electronics");
 
         // Assert
         assertEquals(result.getName(), "Electronics");
         verify(categoryRepository, times(1)).findByName("Electronics");
 
     }
-    
+
 }

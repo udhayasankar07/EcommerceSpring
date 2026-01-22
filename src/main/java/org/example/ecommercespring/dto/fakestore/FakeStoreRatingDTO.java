@@ -1,4 +1,4 @@
-package org.example.ecommercespring.dto;
+package org.example.ecommercespring.dto.fakestore;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,8 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class FakeStoreProductResponseDTO {
-	private ProductDTO product;
-	private String message;
-	private String status;
+public class FakeStoreRatingDTO {
+    private double rate;
+    private int count;
 }

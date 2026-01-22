@@ -1,6 +1,6 @@
 package org.example.ecommercespring.gateway.api;
 
-import org.example.ecommercespring.dto.FakeStoreProductResponseDTO;
+import org.example.ecommercespring.dto.fakestore.FakeStoreProductResponseDTO;
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Path;

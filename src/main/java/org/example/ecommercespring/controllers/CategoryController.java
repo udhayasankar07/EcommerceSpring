@@ -1,6 +1,8 @@
 package org.example.ecommercespring.controllers;
 
-import org.example.ecommercespring.dto.*;
+import org.example.ecommercespring.dto.request.CreateCategoryRequestDTO;
+import org.example.ecommercespring.dto.response.AllProductsOfCategoryResponseDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
 import org.example.ecommercespring.services.ICategoryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,27 +21,27 @@ public class CategoryController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getAllCategories(@RequestParam(required = false) String name) throws Exception {
+    public ResponseEntity<?> getAllCategories(@RequestParam(value = "name", required = false) String name) throws Exception {
         if(name != null && !name.isBlank()) {
-            CategoryDTO categoryDTO = categoryService.getByName(name);
-            return ResponseEntity.ok(categoryDTO);
+            CategoryResponseDTO categoryResponseDTO = categoryService.getByName(name);
+            return ResponseEntity.ok(categoryResponseDTO);
         }else {
-            List<CategoryDTO> result = this.categoryService.getAllCategories();
+            List<CategoryResponseDTO> result = this.categoryService.getAllCategories();
             return ResponseEntity.ok(result);
         }
     }
 
     @PostMapping
-    public ResponseEntity<CategoryDTO> createCategory(@RequestBody CategoryDTO categoryDTO) {
-        CategoryDTO created = categoryService.createCategory(categoryDTO);
+    public ResponseEntity<CategoryResponseDTO> createCategory(@RequestBody CreateCategoryRequestDTO requestDTO) {
+        CategoryResponseDTO created = categoryService.createCategory(requestDTO);
         return ResponseEntity.ok(created);
     }
 
     @GetMapping("/{id}/products")
-    public ResponseEntity<AllProductsOfCategoryDTO> getAllProductsOfCategory(@PathVariable Long id) throws Exception{
+    public ResponseEntity<AllProductsOfCategoryResponseDTO> getAllProductsOfCategory(@PathVariable (value = "id") Long id) throws Exception{
 
-        AllProductsOfCategoryDTO dto = categoryService.getAllProductsOfCategory(id);
-        return ResponseEntity.ok(dto);
+        AllProductsOfCategoryResponseDTO responseDTO = categoryService.getAllProductsOfCategory(id);
+        return ResponseEntity.ok(responseDTO);
 
     }
 

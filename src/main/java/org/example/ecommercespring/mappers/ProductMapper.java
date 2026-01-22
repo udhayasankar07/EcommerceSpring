@@ -1,7 +1,9 @@
 package org.example.ecommercespring.mappers;
 
-import org.example.ecommercespring.dto.ProductDTO;
-import org.example.ecommercespring.dto.ProductWithCategoryDTO;
+import org.example.ecommercespring.dto.request.CreateProductRequestDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
+import org.example.ecommercespring.dto.response.ProductResponseDTO;
+import org.example.ecommercespring.dto.response.ProductWithCategoryResponseDTO;
 import org.example.ecommercespring.entity.Category;
 import org.example.ecommercespring.entity.Product;
 
@@ -10,8 +12,8 @@ import java.util.stream.Collectors;
 
 public class ProductMapper {
 
-    public static ProductDTO toDto(Product product){
-        return ProductDTO.builder()
+    public static ProductResponseDTO toResponseDto(Product product){
+        return ProductResponseDTO.builder()
                 .id(product.getId())
                 .image(product.getImage())
                 .color(product.getColor())
@@ -20,29 +22,36 @@ public class ProductMapper {
                 .discount(product.getDiscount())
                 .model(product.getModel())
                 .title(product.getTitle())
-                .categoryId(product.getCategory().getId())
+                .categoryId(product.getCategory() != null ? product.getCategory().getId() : null)
                 .brand(product.getBrand())
                 .popular(product.isPopular())
+                .createdAt(product.getCreatedAt())
+                .updatedAt(product.getUpdatedAt())
                 .build();
     }
 
-    public static Product toEntity(ProductDTO dto, Category category) {
+    public static Product toEntity(CreateProductRequestDTO requestDTO, Category category) {
         return Product.builder()
-                .image(dto.getImage())
-                .color(dto.getColor())
-                .price(dto.getPrice())
-                .description(dto.getDescription())
-                .discount(dto.getDiscount())
-                .model(dto.getModel())
-                .title(dto.getTitle())
+                .image(requestDTO.getImage())
+                .color(requestDTO.getColor())
+                .price(requestDTO.getPrice())
+                .description(requestDTO.getDescription())
+                .discount(requestDTO.getDiscount())
+                .model(requestDTO.getModel())
+                .title(requestDTO.getTitle())
                 .category(category)
-                .brand(dto.getBrand())
-                .popular(dto.isPopular())
+                .brand(requestDTO.getBrand())
+                .popular(requestDTO.isPopular())
                 .build();
     }
 
-    public static ProductWithCategoryDTO toProductWithCategoryDTO(Product product) {
-        return ProductWithCategoryDTO.builder()
+    public static ProductWithCategoryResponseDTO toProductWithCategoryResponseDto(Product product) {
+        CategoryResponseDTO categoryResponseDTO = null;
+        if (product.getCategory() != null) {
+            categoryResponseDTO = CategoryMapper.toResponseDto(product.getCategory());
+        }
+
+        return ProductWithCategoryResponseDTO.builder()
                 .id(product.getId())
                 .image(product.getImage())
                 .color(product.getColor())
@@ -53,13 +62,15 @@ public class ProductMapper {
                 .title(product.getTitle())
                 .brand(product.getBrand())
                 .popular(product.isPopular())
-                // .category(CategoryMapper.toDto(product.getCategory()))
+                .createdAt(product.getCreatedAt())
+                .updatedAt(product.getUpdatedAt())
+                .category(categoryResponseDTO)
                 .build();
     }
 
-    public static List<ProductDTO> toDtoList(List<Product> products) {
+    public static List<ProductResponseDTO> toResponseDtoList(List<Product> products) {
         return products.stream()
-                .map(ProductMapper::toDto)
+                .map(ProductMapper::toResponseDto)
                 .collect(Collectors.toList());
     }
 }

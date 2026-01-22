@@ -1,11 +1,11 @@
 package org.example.ecommercespring.gateway;
 
-import org.example.ecommercespring.dto.CategoryDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
 
 import java.io.IOException;
 import java.util.List;
 
 public interface ICategoryGateway {
 
-    List<CategoryDTO> getAllCategories() throws IOException;
+    List<CategoryResponseDTO> getAllCategories() throws IOException;
 }

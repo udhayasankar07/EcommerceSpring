@@ -1,15 +1,17 @@
-package org.example.ecommercespring.dto;
+package org.example.ecommercespring.dto.request;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
 @Setter
-@Builder
-@NoArgsConstructor
 @AllArgsConstructor
-public class ProductWithCategoryDTO {
-
-    private Long id;
+@NoArgsConstructor
+@Builder
+public class CreateProductRequestDTO {
     private String image;
     private String color;
     private int price;
@@ -17,7 +19,7 @@ public class ProductWithCategoryDTO {
     private int discount;
     private String model;
     private String title;
+    private Long categoryId;
     private String brand;
     private boolean popular;
-    private CategoryDTO category;
 }

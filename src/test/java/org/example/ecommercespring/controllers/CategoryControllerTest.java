@@ -10,7 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.ArrayList;
 import java.util.List;
 
-import org.example.ecommercespring.dto.CategoryDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
 import org.example.ecommercespring.exception.GlobalExceptionHandler;
 import org.example.ecommercespring.services.ICategoryService;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,7 +28,7 @@ import jakarta.ws.rs.core.MediaType;
 
 @ExtendWith(MockitoExtension.class)
 public class CategoryControllerTest {
-    
+
     @Mock
     private ICategoryService categoryService;
 
@@ -48,12 +48,12 @@ public class CategoryControllerTest {
     @DisplayName("GET /api/categories should return all categories")
     void getAllCategories_shouldReturnAllCategories() throws Exception {
         // Arrange
-        List<CategoryDTO> categories = new ArrayList<>();
-        categories.add(CategoryDTO.builder().name("Electronics").id(1L).build());
-        categories.add(CategoryDTO.builder().name("Books").id(2L).build());
-        categories.add(CategoryDTO.builder().name("Clothing").id(3L).build());
+        List<CategoryResponseDTO> categories = new ArrayList<>();
+        categories.add(CategoryResponseDTO.builder().name("Electronics").id(1L).build());
+        categories.add(CategoryResponseDTO.builder().name("Books").id(2L).build());
+        categories.add(CategoryResponseDTO.builder().name("Clothing").id(3L).build());
 
-        
+
         when(categoryService.getAllCategories()).thenReturn(categories);
 
         // Act

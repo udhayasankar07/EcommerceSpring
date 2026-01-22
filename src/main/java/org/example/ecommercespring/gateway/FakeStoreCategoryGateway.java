@@ -1,7 +1,7 @@
 package org.example.ecommercespring.gateway;
 
-import org.example.ecommercespring.dto.CategoryDTO;
-import org.example.ecommercespring.dto.FakeStoreCategoryResponseDTO;
+import org.example.ecommercespring.dto.fakestore.FakeStoreCategoryResponseDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
 import org.example.ecommercespring.gateway.api.FakeStoreCategoryApi;
 import org.example.ecommercespring.mappers.GetAllCategoriesMapper;
 import org.springframework.stereotype.Component;
@@ -19,7 +19,7 @@ public class FakeStoreCategoryGateway implements ICategoryGateway{
     }
 
     @Override
-    public List<CategoryDTO> getAllCategories() throws IOException {
+    public List<CategoryResponseDTO> getAllCategories() throws IOException {
         // 1. Make the HTTP request to the FakeStore API to fetch all categories
         FakeStoreCategoryResponseDTO response = this.fakeStoreCategoryApi.getAllFakeCategories().execute().body();
 
@@ -28,7 +28,7 @@ public class FakeStoreCategoryGateway implements ICategoryGateway{
             throw new IOException("Failed to fetch categories from FakeStore API");
         }
 
-        // 3. Map the response to a list of CategoryDTO objects
-        return GetAllCategoriesMapper.toCategoryDto(response);
+        // 3. Map the response to a list of CategoryResponseDTO objects
+        return GetAllCategoriesMapper.toCategoryResponseDto(response);
     }
 }

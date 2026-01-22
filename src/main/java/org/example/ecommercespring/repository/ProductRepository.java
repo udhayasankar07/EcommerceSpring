@@ -16,8 +16,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p from Product p WHERE p.price > :minPrice")
     List<Product> findExpensiveProducts(@Param("minPrice") double minPrice);
 
-    @Query(value="Select * FROM product WHERE MATCH(name, description) AGAINST (:keyword)", nativeQuery = true)
-    List<Product> searchFullText(@Param("keyword") String keyword);
+//    @Query(value="Select * FROM product WHERE MATCH(name, description) AGAINST (:keyword)", nativeQuery = true)
+//    List<Product> searchFullText(@Param("keyword") String keyword);
 
 
     //:minPrice < "minPrice" in @Param("minPrice")

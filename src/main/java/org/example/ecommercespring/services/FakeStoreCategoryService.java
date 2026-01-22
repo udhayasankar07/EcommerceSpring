@@ -1,11 +1,12 @@
 package org.example.ecommercespring.services;
 
 
-import org.example.ecommercespring.dto.AllProductsOfCategoryDTO;
-import org.example.ecommercespring.dto.CategoryDTO;
-import org.example.ecommercespring.dto.ProductWithCategoryDTO;
+import org.example.ecommercespring.dto.request.CreateCategoryRequestDTO;
+import org.example.ecommercespring.dto.response.AllProductsOfCategoryResponseDTO;
+import org.example.ecommercespring.dto.response.CategoryResponseDTO;
 import org.example.ecommercespring.gateway.ICategoryGateway;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -23,21 +24,21 @@ public class FakeStoreCategoryService implements ICategoryService {
     }
 
     @Override
-    public List<CategoryDTO> getAllCategories() throws IOException {
+    public List<CategoryResponseDTO> getAllCategories() throws IOException {
         return this.categoryGateway.getAllCategories();
     }
 
-    public CategoryDTO createCategory(CategoryDTO categoryDTO) {
+    public CategoryResponseDTO createCategory(CreateCategoryRequestDTO requestDTO) {
         //Not Implemented
         return null;
     }
-    public CategoryDTO getByName(String name) throws Exception{
+    public CategoryResponseDTO getByName(String name) throws Exception{
         //Not Implemented
         return null;
     }
 
     @Override
-    public AllProductsOfCategoryDTO getAllProductsOfCategory(Long categoryId) {
+    public AllProductsOfCategoryResponseDTO getAllProductsOfCategory(Long categoryId) {
         //Not Implemented
         return null;
     }
